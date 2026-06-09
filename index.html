@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أسرة البسام</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0d4633;
+            --primary-hover: #072a1e;
+            --secondary-color: #fcfbfa;
+            --accent-color: #cbb279;
+            --bg-color: #f4f7f6;
+            --text-color: #2d3748;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg-color);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-color);
+            min-height: 100vh;
+        }
+
+        .custom-header {
+            background-color: #1a533c;
+            width: 100%;
+            max-width: 1200px;
+            padding: 15px 25px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-title {
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-badge {
+            background-color: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: row-reverse;
+            gap: 25px;
+            max-width: 1200px;
+            width: 100%;
+            background: #fff;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(13, 70, 51, 0.04);
+        }
+
+        .control-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: var(--secondary-color);
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(13, 70, 51, 0.06);
+            min-width: 360px;
+        }
+
+        .row-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+            gap: 10px;
+        }
+
+        .row-grid-2 {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 10px;
+        }
+
+        .name-grid {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 10px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            width: 100%;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        input[type="text"] {
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.3s ease;
+            background-color: #fff;
+            width: 100%;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(13, 70, 51, 0.1);
+        }
+
+        .checkbox-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .checkbox-item {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            background: #fff;
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            accent-color: var(--primary-color);
+            width: 15px;
+            height: 15px;
+        }
+
+        .checkbox-item:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(13, 70, 51, 0.02);
+        }
+
+        .preview-area {
+            flex: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: transparent;
+            position: relative;
+            width: 100%;
+        }
+
+        canvas {
+            max-width: 100%;
+            max-height: 68vh;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            display: none;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(13, 70, 51, 0.15);
+            font-family: inherit;
+            width: 100%;
+        }
+
+        .btn:hover:not(:disabled) {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+            background-color: #cbd5e1;
+            color: #94a3b8;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .btn-download {
+            background-color: var(--primary-color);
+            border: 1px solid var(--accent-color);
+            margin-top: 5px;
+        }
+
+        @media (max-width: 992px) {
+            .custom-header {
+                padding: 15px;
+            }
+
+            .container {
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            .preview-area {
+                order: -1;
+            }
+
+            .control-panel {
+                width: 100%;
+                min-width: unset;
+            }
+
+            .row-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .row-grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .name-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="custom-header">
+        <div class="header-title">
+            <span>🍃</span> بطاقات الشكر
+        </div>
+        <div class="header-badge">
+            أسرة البشّام — عنيزة
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="control-panel">
+            <div class="row-grid">
+                <div class="control-group">
+                    <label for="inputDay">اليوم:</label>
+                    <input type="text" id="inputDay"    >
+                </div>
+                <div class="control-group">
+                    <label for="inputDate">الميلادي:</label>
+                    <input type="text" id="inputDate"  >
+                </div>
+                <div class="control-group">
+                    <label for="inputMatch">الموافق:</label>
+                    <input type="text" id="inputMatch"  >
+                </div>
+            </div>
+
+            <div class="name-grid">
+                <div class="control-group">
+                    <label for="inputTitle">اللقب (كتابة يدوية):</label>
+                    <input type="text" id="inputTitle" placeholder="العم / الخال  ">
+                </div>
+                <div class="control-group">
+                    <label for="inputName">اسم المستلم أو المتبرع:</label>
+                    <input type="text" id="inputName" placeholder="اكتب الاسم هنا">
+                </div>
+            </div>
+
+            <div class="row-grid-2">
+                <div class="control-group">
+                    <label for="inputAmountNum">المبلغ (رقم):</label>
+                    <input type="text" id="inputAmountNum" placeholder="5000">
+                </div>
+                <div class="control-group">
+                    <label for="inputAmountText">المبلغ كتابةً:</label>
+                    <input type="text" id="inputAmountText" placeholder="خمسة آلاف ريال فقط لا غير">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>نوع القيد في صندوق الأسرة:</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-item" for="checkZakat">
+                        <input type="checkbox" id="checkZakat"> زكوات
+                    </label>
+                    <label class="checkbox-item" for="checkSadqat">
+                        <input type="checkbox" id="checkSadqat"> صدقات
+                    </label>
+                </div>
+            </div>
+
+            <button class="btn btn-download" id="downloadBtn" disabled>تحميل الإيصال كصورة جاهزة</button>
+        </div>
+
+        <div class="preview-area" id="previewArea">
+            <canvas id="receiptCanvas"></canvas>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('receiptCanvas');
+        const ctx = canvas.getContext('2d');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const previewArea = document.getElementById('previewArea');
+
+        const inputs = [
+            'inputDay', 'inputDate', 'inputMatch', 'inputTitle', 'inputName',
+            'inputAmountNum', 'inputAmountText', 'checkZakat', 'checkSadqat'
+        ];
+
+        let img = new Image();
+        img.src = 'bg.jpeg';  
+
+        img.onload = function () {
+            canvas.width = img.width;
+            canvas.height = img.height;
+            canvas.style.display = 'block';
+            downloadBtn.disabled = false;
+            drawEverything();
+        }
+
+        function drawEverything() {
+            if (!img.src) return;
+
+            ctx.drawImage(img, 0, 0);
+            const scaleFactor = canvas.width / 1000;
+
+            ctx.fillStyle = '#0d4633';
+
+            // أ. كتابة اليوم والتاريخ والموافق
+            ctx.textAlign = 'center';
+            ctx.font = `bold ${23 * scaleFactor}px 'Segoe UI', Tahoma`;
+            const dayText = document.getElementById('inputDay').value;
+            ctx.fillText(dayText, canvas.width * 0.78, canvas.height * 0.120);
+
+            const dateText = document.getElementById('inputDate').value;
+            ctx.fillText(dateText, canvas.width * 0.78, canvas.height * 0.161);
+
+            const matchText = document.getElementById('inputMatch').value;
+            ctx.fillText(matchText, canvas.width * 0.78, canvas.height * 0.201);
+
+            // د. دمج اللقب المكتوب يدوياً مع الاسم بخط Tajawal وثباته من اليمين
+            ctx.font = `bold ${38 * scaleFactor}px 'Tajawal', sans-serif`;
+
+            // 1. جعلنا المحاذاة يمين لكي تثبت بداية الكلام (اللقب) في مكانها
+            ctx.textAlign = 'right';
+
+            let titleText = document.getElementById('inputTitle').value.trim();
+            const nameText = document.getElementById('inputName').value.trim();
+
+            if (titleText && !titleText.endsWith(':')) {
+                titleText += ' :';
+            }
+
+            const fullLineText = titleText + " " + nameText;
+
+            // 2. غيرنا النسبة إلى 0.72 لتبدأ "العم /" من نقطة ثابتة ومناسبة على اليمين، والاسم يمتد للشمال
+            ctx.fillText(fullLineText, canvas.width * 0.72, canvas.height * 0.334);
+
+            // هـ. المبلغ بالأرقام
+            ctx.textAlign = 'center';
+            ctx.font = `bold ${44 * scaleFactor}px 'Segoe UI', Tahoma `;
+            const amountNum = document.getElementById('inputAmountNum').value;
+            if (amountNum) {
+                ctx.fillText(amountNum, canvas.width * 0.53, canvas.height * 0.487);
+            }
+
+            // و. المبلغ كتابةً
+            ctx.textAlign = 'right';
+            ctx.font = `bold ${34 * scaleFactor}px 'Segoe UI', Tahoma`;
+            const amountText = document.getElementById('inputAmountText').value;
+            ctx.fillText(amountText, canvas.width * 0.70, canvas.height * 0.562);
+
+            // ز. علامات الصح لصناديق (زكاوات / صدقات)
+            ctx.font = `bold ${40 * scaleFactor}px 'Segoe UI', Tahoma`;
+            ctx.fillStyle = '#0d4633';
+
+            if (document.getElementById('checkZakat').checked) {
+                ctx.fillText('✓', canvas.width * 0.520, canvas.height * 0.635);
+            }
+            if (document.getElementById('checkSadqat').checked) {
+                ctx.fillText('✓', canvas.width * 0.300, canvas.height * 0.635);
+            }
+        }
+
+        inputs.forEach(id => {
+            document.getElementById(id).addEventListener('input', drawEverything);
+            document.getElementById(id).addEventListener('change', drawEverything);
+        });
+
+        downloadBtn.addEventListener('click', function () {
+            const dataURL = canvas.toDataURL('image/jpeg', 1.0);
+            const link = document.createElement('a');
+            link.download = `إيصال_شكر_${document.getElementById('inputName').value || 'جديد'}.jpg`;
+            link.href = dataURL;
+            link.click();
+        });
+    </script>
+</body>
+
+</html>
